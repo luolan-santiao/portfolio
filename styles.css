@@ -118,7 +118,8 @@ html {
 }
 
 .hero{
-  padding: 80px 5vw 40px;
+  padding: 40px 5vw 20px; /* ⭐砍一半 */
+  border-bottom: 1px solid rgba(0,0,0,0.05);
 }
 
 .hero-inner{
@@ -145,7 +146,7 @@ html {
 }
 
 .section {
-  padding: 40px 0 40px;
+  padding: 28px 0 28px;
 }
 
 
@@ -154,11 +155,11 @@ html {
   align-items: baseline;
   justify-content: space-between;
   padding: 0 5vw 8px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .section-header h2 {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
 }
 
@@ -173,7 +174,7 @@ html {
 .gallery-strip {
   padding: 4px 5vw 4px;
   display: flex;
-  gap: 16px;
+  gap: 20px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
@@ -238,9 +239,10 @@ html {
   box-shadow: 0 14px 30px rgba(0,0,0,0.12);
 }
 .card{
-  flex: 0 0 140px;        /* ⭐统一变小 */
+  flex: 0 0 180px;        /* ⭐统一变小 */
   aspect-ratio: 1 / 1;    /* ⭐全部正方形 */
   background: #ffffff;   /* ⭐必须有 */
+   border-radius: 18px;
   box-shadow: 0 6px 18px rgba(0,0,0,0.08);
   transition: all .25s ease;
   display: flex;
@@ -255,7 +257,7 @@ html {
 }
 
 .card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-6px) scale(1.03);
   box-shadow: 0 22px 55px rgba(15,23,42,0.14);
 }
 
@@ -655,7 +657,7 @@ img.thumb {
   height:auto !important;
 
   max-width:90%;
-  max-height:70vh !important;
+  max-height:70vh ;
 
   object-fit:contain !important;
   border-radius:16px !important;
@@ -786,4 +788,125 @@ img.thumb {
 /* 去掉描述（如果你不用的话更干净） */
 .gallery-strip--text .card p{
   display: none;
+}
+
+.ll-avatar-wrap{
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  max-width: 100%;
+  overflow: hidden;
+
+  margin-bottom: 12px;
+}
+
+/* 每个头像 */
+.ll-avatar{
+  flex: 1;                 /* ⭐ 核心：自动分配宽度 */
+  min-width: 60px;         /* 收缩时大小 */
+  max-width: 140px;        /* 展开上限 */
+
+  height: 140px;
+
+  object-fit: cover;
+  border-radius: 50%;
+
+  transition: all .4s ease;
+}
+
+/* hover 时展开 */
+.ll-avatar-wrap:hover .ll-avatar{
+  flex: 2;                 /* ⭐ 自动展开 */
+  opacity: 0.6;
+}
+
+/* hover 当前 */
+.ll-avatar-wrap .ll-avatar:hover{
+  flex: 4;                 /* ⭐ 当前最大 */
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.pos-1{ object-position: top; }
+.pos-2{ object-position: top ; }
+.ll-avatar-text{
+  text-align: center;
+  margin-top: 14px;
+
+  font-size: 14px;
+  letter-spacing: 0.08em;
+
+  color: #374151;
+
+  opacity: 0;
+  transform: translateY(10px);
+
+  transition: all .6s ease;
+}
+
+/* 出现动画 */
+.ll-avatar-text.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 点击时轻微反馈 */
+.ll-avatar-text{
+  margin-top: 16px;
+
+  font-size: 16px;
+  letter-spacing: 0.08em;
+
+  color: #374151;
+
+  text-align: center;   /* ⭐关键 */
+
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all .6s ease;
+}
+.ll-avatar-block{
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* ⭐整体居中 */
+}
+
+.pos-1{ object-position: top; }
+.pos-2{ object-position: top; }
+
+/* =========================
+   📱 MOBILE 优化（核心）
+========================= */
+@media (max-width: 768px){
+
+  .ll-doc{
+    height: 80vh;   /* ⭐保持结构，不要auto */
+  }
+
+  .ll-doc__nav{
+    width: 80px;     /* ⭐缩窄，不改方向 */
+    font-size: 11px;
+  }
+
+  .ll-doc__content{
+    font-size: 16px;
+    line-height: 1.9;
+  }
+ .card{
+    flex: 0 0 140px;     /* ⭐从140/180 → 缩小 */
+    border-radius: 14px;
+    padding: 10px;
+  }
+
+  .card h3{
+    font-size: 11px;     /* ⭐标题稍微缩小 */
+  }
+
+  .gallery-strip{
+    gap: 10px;           /* ⭐间距更紧凑 */
+    padding: 4px 4vw;    /* ⭐左右留白缩小 */
+  }
+
 }

@@ -338,3 +338,34 @@ const openDocGrid = async (trigger) => {
 
   detailEl.classList.add('is-open');
 };
+
+// ===== 头像欢迎语 =====
+const avatarWrap = document.getElementById('avatarWrap');
+const avatarText = document.getElementById('avatarText');
+
+// 👉 你可以在这里改话术（随便写）
+const messages = [
+  "欢迎光临 👋",
+  "这里是我的作品世界",
+  "可以点我看看 👀",
+  "今天也在认真做内容",
+  "AI × 创作 × 叙事",
+  "你现在看到的是我",
+  "有趣的东西都在这里",
+];
+
+// 初始进入动画
+setTimeout(() => {
+  avatarText.classList.add('show');
+}, 300);
+
+// 点击切换
+avatarWrap.addEventListener('click', () => {
+  const random = Math.floor(Math.random() * messages.length);
+  avatarText.textContent = messages[random];
+
+  // 小动画反馈
+  avatarText.classList.remove('flash');
+  void avatarText.offsetWidth;
+  avatarText.classList.add('flash');
+});
